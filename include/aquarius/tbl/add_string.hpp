@@ -10,7 +10,7 @@ namespace aquarius
 
 		if constexpr (string_t<type>)
 		{
-			return std::string("\"") + value + std::string("\"");
+			return std::string("'") + value + std::string("'");
 		}
 		else
 		{

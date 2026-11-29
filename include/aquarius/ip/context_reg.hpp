@@ -106,7 +106,7 @@ namespace aquarius
 	class context_reg : public singleton<context_reg>
 	{
 	public:
-		using node_t = std::shared_ptr<context_base>;
+		using node_t = std::function<std::shared_ptr<context_base>()>;
 
 	public:
 		std::shared_ptr<context_base> get(const std::string& topic)
@@ -122,26 +122,28 @@ namespace aquarius
 					return nullptr;
 				}
 				
-				return it->second;
+				return it->second();
 			}
 
-			return iter->second;
+			return iter->second();
 		}
 
-		bool put(const std::string& topic, const node_t& n)
+		template<typename T, typename... Args>
+		bool put(const std::string& topic, Args&&... args)
 		{
 			std::unique_lock lk(mutex_);
 
-			auto [_, result] = contexts_.insert({ topic, n });
+			auto [_, result] = contexts_.insert({ topic, [...values = args] {return std::make_shared<T>(values...); } });
 
 			return result;
 		}
 
-		bool put_sys(const std::string& topic, const node_t& n)
+		template<typename T, typename... Args>
+		bool put_sys(const std::string& topic, Args&&... args)
 		{
 			std::unique_lock lk(mutex_);
 
-			auto [_, result] = sys_contexts_.insert({ topic, n });
+			auto [_, result] = sys_contexts_.insert({ topic, [...values = args] {return std::make_shared<T>(values...); } });
 
 			return result;
 		}
@@ -171,10 +173,11 @@ namespace aquarius
 		return context_reg::get_mutable_instance().get(topic);
 	}
 
-	inline bool mpc_put_context(const std::string& topic, const context_reg::node_t& n, bool system)
+	template<typename T, typename... Args>
+	inline bool mpc_put_context(const std::string& topic, bool system, Args&&... args)
 	{
-		return system ? context_reg::get_mutable_instance().put_sys(topic, n)
-					  : context_reg::get_mutable_instance().put(topic, n);
+		return system ? context_reg::get_mutable_instance().put_sys<T>(topic, std::forward<Args>(args)...)
+					  : context_reg::get_mutable_instance().put<T>(topic, std::forward<Args>(args)...);
 	}
 
 	inline void mpc_generate_topics(std::vector<std::string>& topics)

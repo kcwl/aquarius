@@ -117,6 +117,9 @@ public:
 	int32 affected() const;
 	int32& affected();
 
+	int64 last_insert_id() const;
+	int64& last_insert_id();
+
 private:
 	struct impl;
 	std::shared_ptr<impl> impl_ptr_;

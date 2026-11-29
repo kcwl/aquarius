@@ -128,12 +128,14 @@ namespace aquarius
 			co_return results;
 		}
 
-		auto async_execute(std::string_view sql, error_code& ec) -> asio::awaitable<std::size_t>
+		auto async_execute(std::string_view sql, error_code& ec) -> asio::awaitable<std::pair<std::size_t, int64_t>>
 		{
 			auto conn_ptr = co_await pool_ptr_->async_get_connection(
 				asio::cancel_after(1s, asio::redirect_error(asio::use_awaitable, ec)));
 
 			std::size_t affected{};
+
+			int64_t last_insert_id{};
 
 			if (!ec)
 			{
@@ -144,10 +146,12 @@ namespace aquarius
 				if (!ec)
 				{
 					affected = result.affected_rows();
+
+					last_insert_id = result.last_insert_id();
 				}
 			}
 
-			co_return affected;
+			co_return std::make_pair(affected, last_insert_id);
 		}
 
 		bool enable_transaction() const

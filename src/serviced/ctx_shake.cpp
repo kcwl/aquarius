@@ -30,12 +30,10 @@ namespace aquarius
 					group, host, port, std::ref(buffer), router, tf);
 			};
 
-			std::shared_ptr<context_base> ctx = std::make_shared<basic_transfer_context<tcp>>(ctx_func);
-
 			for (auto& topic : request()->body().topics())
 			{
 				XLOG_INFO() << "Register Context " << topic;
-				mpc_put_context(topic, ctx, false);
+				mpc_put_context<basic_transfer_context<tcp>>(topic, false, ctx_func);
 			}
 
 			if (request()->body().group() == "gateway")

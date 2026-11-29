@@ -18,8 +18,8 @@ namespace aquarius
 		{}
 
 	public:
-		template <typename T>
-		update_view& operator()(T&& value)
+		template <typename T,typename... Args>
+		update_view& operator()(T&& value, Args&&... args)
 		{
 			complete_sql_.str("");
 			has_condition_ = false;
@@ -30,13 +30,14 @@ namespace aquarius
 
 			complete_sql_ << "update " << struct_name;
 
+			bool start = true;
+
 			constexpr static auto size = boost::pfr::tuple_size_v<type>;
 
 			auto f = [&]<std::size_t... I>(std::index_sequence<I...>)
 			{
-				((complete_sql_ << (I == 0 ? " set " : " and ") << boost::pfr::get_name<I, type>() << " = "
-								<< add_string(boost::pfr::get<I, type>(value))),
-				 ...);
+				((complete_sql_ << get_fields(boost::pfr::get<I,type>(value), boost::pfr::get_name<I, type>(), start, std::forward<Args>(args)...)),
+					...);
 			};
 
 			f(std::make_index_sequence<size>());
@@ -68,6 +69,30 @@ namespace aquarius
 			}
 
 			complete_sql_ << static_cast<std::string>(g);
+		}
+
+		template<typename T, typename... Args>
+		std::string get_fields(const T& value, std::string_view name, bool& start, Args&&... args)
+		{
+			std::stringstream ss{};
+			auto check_adjuction = [tp = std::make_tuple(args...), name]<std::size_t... I>(std::index_sequence<I...>)
+			{
+				return ((name == std::get<I>(tp))&&...);
+			};
+
+			if (check_adjuction(std::make_index_sequence<sizeof...(Args)>()))
+			{
+				return std::string{};
+			}
+			else
+			{
+				ss << (start ? " set " : " , ") << name << " = "
+					<< add_string(value);
+
+				start = false;
+
+				return ss.str();
+			}
 		}
 
 	private:

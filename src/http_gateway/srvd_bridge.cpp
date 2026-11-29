@@ -77,12 +77,10 @@ namespace aquarius
                         tf);
             };
 
-            std::shared_ptr<context_base> ctx = std::make_shared<basic_transfer_context<http, http_method>>(ctx_func);
-
             for (auto& topic : topics)
             {
                 XLOG_INFO() << "Regist Context: " << topic;
-                mpc_put_context(topic, ctx, true);
+                mpc_put_context<basic_transfer_context<http, http_method>>(topic, true, ctx_func);
             }
 
             co_return true;

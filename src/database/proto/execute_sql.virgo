@@ -19,5 +19,6 @@ message execute_sql -> 7001
 	response
 	{
 		int32 affected;
+		int64 last_insert_id;
 	}
 }

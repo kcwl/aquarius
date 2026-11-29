@@ -120,7 +120,7 @@ namespace aquarius
 
 				std::string router(std::string_view(url->path().data(), url->path().size()));
 
-				ec = co_await recv(buffer);
+				ec = co_await recv(buffer, header_line_end_pos - header_line.size() - crlf.size());
 
 				if (ec)
 				{
@@ -183,7 +183,7 @@ namespace aquarius
 					co_return ec;
 				}
 
-				ec = co_await recv(buffer);
+				ec = co_await recv(buffer, end_pos);
 
 				if (ec)
 				{
@@ -212,7 +212,7 @@ namespace aquarius
 			}
 		}
 
-		auto recv(flex_buffer& buffer) -> asio::awaitable<error_code>
+		auto recv(flex_buffer& buffer, std::size_t header_end_pos) -> asio::awaitable<error_code>
 		{
 			error_code ec{};
 
@@ -229,7 +229,7 @@ namespace aquarius
 
 			if (content_length > 0)
 			{
-				auto remain_size = static_cast<int64_t>(content_length - buffer.size());
+				auto remain_size = static_cast<int64_t>(content_length - buffer.size() + header_end_pos);
 
 				if (remain_size > 0)
 				{

@@ -104,7 +104,7 @@ namespace aquarius
 		}
 
 		template<typename T, typename U>
-		static T from_datas(flex_buffer&, U&&)
+		static T from_datas(flex_buffer&, const U&)
 		{
 			return T{};
 		}

@@ -1,4 +1,5 @@
 #include "cpp_generator.h"
+#include <format>
 
 namespace aquarius
 {
@@ -20,7 +21,7 @@ namespace aquarius
 				}
 				else if (field->type() == struct_type::structure)
 				{
-					result = generate_normal_data(header, source, field);
+					result = generate_normal_data(header, source, field, "struct");
 				}
 				else if (field->type() == struct_type::enumture)
 				{
@@ -63,40 +64,40 @@ namespace aquarius
 		bool cpp_generator::generate_normal_data(std::fstream& header, std::fstream&,
 												 std::shared_ptr<field_base> field_ptr, const std::string& suffix)
 		{
-			auto f = [&header, field_ptr, suffix] ()
+			auto f = [&header, field_ptr, suffix]()
+			{
+				header << "AQUARIUS_SERIALIZE_";
+
+				if (field_ptr->type() == struct_type::enumture)
 				{
-					header << "AQUARIUS_SERIALIZE_";
+					header << "ENUM";
+				}
+				else /* if (field_ptr->type() == struct_type::structure)*/
+				{
+					header << "STRUCT";
+				}
 
-					if (field_ptr->type() == struct_type::enumture)
-					{
-						header << "ENUM";
-					}
-					else/* if (field_ptr->type() == struct_type::structure)*/
-					{
-						header << "STRUCT";
-					}
+				header << "(" << field_ptr->name();
 
-					header << "(" << field_ptr->name();
-					
-					if (!suffix.empty())
-					{
-						header <<suffix;
-					}
-					
-					header << ", (";
+				if (!suffix.empty() && suffix != "struct")
+				{
+					header << suffix;
+				}
 
-					for (auto& f : field_ptr->fields())
-					{
-						header << f.second << ", ";
-					}
+				header << ", (";
 
-					if (!field_ptr->fields().empty())
-					{
-						header.seekp(-2, std::ios::cur);
-					}
+				for (auto& f : field_ptr->fields())
+				{
+					header << f.second << ", ";
+				}
 
-					header << "))\n";
-				};
+				if (!field_ptr->fields().empty())
+				{
+					header.seekp(-2, std::ios::cur);
+				}
+
+				header << "))\n";
+			};
 
 			generate_header(header, field_ptr, suffix);
 			header << std::endl << "{" << std::endl;
@@ -107,7 +108,7 @@ namespace aquarius
 
 			generate_member_variable_define(header, field_ptr, end);
 
-			if (!suffix.empty())
+			if (!suffix.empty() && suffix != "struct")
 			{
 				f();
 				header << "};\n";
@@ -149,7 +150,7 @@ namespace aquarius
 		bool cpp_generator::generate_header(std::fstream& ofs, std::shared_ptr<field_base> field_ptr,
 											const std::string& suffix)
 		{
-			if (!suffix.empty())
+			if (!suffix.empty() && suffix != "struct")
 			{
 				ofs << "struct " << field_ptr->name() << suffix;
 
@@ -173,7 +174,7 @@ namespace aquarius
 				return false;
 			}
 
-			ofs << field_ptr->name() << suffix;
+			ofs << field_ptr->name();
 
 			return true;
 		}
@@ -522,14 +523,17 @@ namespace aquarius
 
 			auto from_func = [&]()
 			{
+				int tmp = 0;
 				ofs << "void " << field_ptr->name() << "::from_kv(flex_buffer& buffer)\n";
 				ofs << "{\n";
 				if (!field_ptr->fields().empty())
 				{
 					for (auto& field : field_ptr->fields())
 					{
+						auto temp_name = std::format("tmp_name_value{}", tmp++);
+						ofs << "\tconst std::string& " << temp_name << " = \"" << field.second << "\";\n";
 						ofs << "\timpl_ptr_->" << field.second << " = kv_parse::from_datas<" << field.first
-							<< ">(buffer, impl_ptr_->" << field.second << ");\n";
+							<< ">(buffer, " << temp_name << ");\n";
 					}
 				}
 

@@ -42,18 +42,18 @@ namespace aquarius
 			co_return results;
 		}
 
-		auto mysql_module::async_execute(std::string_view sql) -> asio::awaitable<std::size_t>
+		auto mysql_module::async_execute(std::string_view sql) -> asio::awaitable<std::pair<std::size_t, int64_t>>
 		{
 			error_code ec{};
 
-			auto results = co_await connector_->async_execute(sql, ec);
+			auto [results, last_id] = co_await connector_->async_execute(sql, ec);
 
 			if (ec)
 			{
 				XLOG_ERROR() << "[async query] error: " << ec.what() << ", sql:" << sql;
 			}
 
-			co_return results;
+			co_return std::make_pair(results, last_id);
 		}
 
 		auto mysql_module::async_multi_execute(const std::vector<std::string>& sqls) -> asio::awaitable<std::size_t>
@@ -64,7 +64,7 @@ namespace aquarius
 
 			for (auto& s : sqls)
 			{
-				auto result = co_await async_execute(s);
+				auto [result, _] = co_await async_execute(s);
 
 				if (result == 0)
 				{

@@ -36,6 +36,7 @@ namespace aquarius
 
                 tcp_header t{};
                 t.way() = static_cast<int16_t>(method == http_method::get ? serialize_way::kv : serialize_way::json);
+                t.back() = static_cast<int16_t>(serialize_way::json);
                 t.serialize(output);
 
                 output.sputn((char*)input.data().data(), input.size());

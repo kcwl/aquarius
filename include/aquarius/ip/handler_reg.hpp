@@ -11,7 +11,7 @@ namespace aquarius
 		explicit auto_handler_register(std::string_view proto, bool system = false)
 		{
 			using context_type = context_traits<typename Handler::handle_message_t, Handler>::type;
-			mpc_put_context(std::string(proto), std::make_shared<context_type>(), system);
+			mpc_put_context<context_type>(std::string(proto), system);
 		}
 	};
 } // namespace aquarius

@@ -37,7 +37,7 @@ namespace aquarius
 
 			auto async_query_only(std::string_view sql) -> asio::awaitable<std::vector<std::string>>;
 
-			auto async_execute(std::string_view sql) -> asio::awaitable<std::size_t>;
+			auto async_execute(std::string_view sql) -> asio::awaitable<std::pair<std::size_t, int64_t>>;
 
 			auto async_multi_execute(const std::vector<std::string>& sqls) -> asio::awaitable<std::size_t>;
 
