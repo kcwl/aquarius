@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "restore": {
+    "E:\\aquarius\\plugin\\VirgoLanguageExtension\\VirgoLanguageExtension.csproj": {}
+  },
+  "projects": {
+    "E:\\aquarius\\plugin\\VirgoLanguageExtension\\VirgoLanguageExtension.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\aquarius\\plugin\\VirgoLanguageExtension\\VirgoLanguageExtension.csproj",
+        "projectName": "VirgoLanguageExtension",
+        "projectPath": "E:\\aquarius\\plugin\\VirgoLanguageExtension\\VirgoLanguageExtension.csproj",
+        "packagesPath": "C:\\Users\\kcwl\\.nuget\\packages\\",
+        "outputPath": "E:\\aquarius\\plugin\\VirgoLanguageExtension\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\kcwl\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "framework": "net48",
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.VSSDK.BuildTools": {
+              "target": "Package",
+              "version": "[17.14.2142, )"
+            },
+            "Microsoft.VisualStudio.SDK": {
+              "include": "Compile, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "target": "Package",
+              "version": "[17.14.40265, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

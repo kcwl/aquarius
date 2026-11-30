@@ -1,0 +1,81 @@
+<Project>
+
+  <!-- ======================================================================
+       1) SDK 的 props 必须最先导入（这里用显式 Import，而不是 <Project Sdk="...">，
+          目的是把 VS SDK 的 targets 放到文件最末尾导入，见文件底部注释）。
+       ====================================================================== -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <!-- VS 扩展的进程内组件必须跑在 .NET Framework 上；net48 是最稳的取值。
+         不使用 vs17_14 / vs18_11 这类写法，可避免 NETSDK1013。 -->
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+
+    <!-- 配色用到 System.Windows.Media.Color，需要 WPF 引用 -->
+    <UseWPF>true</UseWPF>
+
+    <AssemblyName>VirgoLanguageExtension</AssemblyName>
+    <RootNamespace>VirgoLanguageExtension</RootNamespace>
+
+    <!-- 程序集信息由 SDK 自动生成，因此工程里【不再】放 Properties/AssemblyInfo.cs，
+         从根上避免 CS0579（程序集特性重复）。 -->
+    <Company>Virgo</Company>
+    <Product>Virgo Language Support</Product>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+
+    <!-- 本扩展是纯 MEF 编辑器扩展，没有 VSPackage，因此不生成 pkgdef，
+         否则会报 “No Visual Studio registration attribute found in this assembly”。 -->
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
+
+    <!-- VSIX 容器打包相关 -->
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+    <IncludeDebugSymbolsInLocalVSIXDeployment>false</IncludeDebugSymbolsInLocalVSIXDeployment>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+
+    <!-- F5 调试时启动 VS 实验实例 -->
+    <StartAction>Program</StartAction>
+    <StartProgram>$(DevEnvDir)devenv.exe</StartProgram>
+    <StartArguments>/rootsuffix Exp</StartArguments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 关键修复点：显式引用 .NET Framework 4.8 自带的 MEF1 程序集。
+         若只靠 NuGet 传递，System.ComponentModel.Composition 对 net48 只提供空占位，
+         会报 CS0234 / CS0246。这一行是必须的，且它取自框架本身、不需要联网下载包。 -->
+    <Reference Include="System.ComponentModel.Composition" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- VS SDK：只提供编译期 API 引用，不复制到输出（运行时由 VS 提供） -->
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
+    <!-- VSIX 打包工具：负责把编译产物打成 .vsix -->
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2142" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="source.extension.vsixmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+
+  <!-- ======================================================================
+       2) SDK 的 targets（放在项目内容之后）
+       ====================================================================== -->
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- ======================================================================
+       3) VS SDK 的打包 targets 必须在【最后一处】导入。
+          原因：它会把 CreateVsixContainer 追加进 PrepareForRunDependsOn，
+          而 PrepareForRunDependsOn 的默认值是在 Microsoft.Common.CurrentVersion.targets
+          里定义的；如果本导入排在它之前，追加会被覆盖，结果就是“只生成 dll、不生成 vsix”。
+       ====================================================================== -->
+  <Import Project="$(VSToolsPath)\vssdk\Microsoft.VsSDK.targets"
+          Condition="Exists('$(VSToolsPath)\vssdk\Microsoft.VsSDK.targets')" />
+
+</Project>

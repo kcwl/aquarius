@@ -1,0 +1,22 @@
+// 这是一个 .virgo 示例脚本，用来看高亮与补全效果
+// 下面这些词应当显示为蓝色（VirgoKeyword）
+
+message UserLogin
+{
+    request  LoginRequest
+    response LoginResponse
+    enum     LoginResult
+    struct   LoginToken
+}
+
+message OrderCreate
+{
+    request  OrderRequest
+    response OrderResponse
+    struct   OrderItem
+}
+
+// 下面这几个是「非关键字」，应当保持普通颜色，用来验证不会误染色
+messageId      // 不是关键字（整词判定）
+MyMessage      // 不是关键字（大小写敏感）
+_request_data  // 不是关键字
