@@ -28,6 +28,16 @@ namespace aquarius
 {
 	namespace lazytool
 	{
+		bool is_scalar(const std::string& t)
+		{
+			if (t == "bool" || t == "float" || t == "double")
+			{
+				return false;
+			}
+
+			return keywords.find(t) != keywords.end();
+		}
+
 		std::string schema_base::log(const std::string& func_name, const std::string& str)
 		{
 			return std::format("[{}] {} at [row:{}, column:{}]", func_name, str, row_, column_);
@@ -149,7 +159,7 @@ namespace aquarius
 							return false;
 						}
 
-						*result = "std::vector<" + *t + ">";
+						*result = "aquarius::vector<" + std::string(is_scalar(*t) ? "aquarius::" : "") + *t + ">";
 					}
 					else if (*result == "map")
 					{
@@ -164,7 +174,7 @@ namespace aquarius
 							return false;
 						}
 
-						*result = "std::map<" + *key + ", " + *value + ">";
+						*result = "aquarius::map<" + std::string(is_scalar(*key) ? "aquarius::" : "") + *key + ", " + *value + ">";
 					}
 				}
 

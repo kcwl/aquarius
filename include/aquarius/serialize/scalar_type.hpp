@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <map>
 
 namespace aquarius
 {
@@ -24,4 +25,10 @@ namespace aquarius
 
 	using string = std::string;
 	using bytes = std::vector<char>;
+
+	template<typename T>
+	using vector = std::vector<T>;
+
+	template<typename L, typename R>
+	using map = std::map<L, R>;
 } // namespace aquarius

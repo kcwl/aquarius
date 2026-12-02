@@ -13,6 +13,8 @@ namespace aquarius
 {
 	namespace lazytool
 	{
+		bool is_scalar(const std::string& t);
+
 		class schema_base
 		{
 		public:

@@ -1,4 +1,5 @@
 #include "cpp_generator.h"
+#include "schema.h"
 
 namespace aquarius
 {
@@ -230,8 +231,8 @@ namespace aquarius
 
 			for (auto& f : field_ptr->fields())
 			{
-				ofs << "\t" << f.first << " " << f.second << "() const;" << std::endl;
-				ofs << "\t" << f.first << "& " << f.second << "();" << std::endl;
+				ofs << "\t" << std::string(is_scalar(f.first) ? "aquarius::" : "") << f.first << " " << f.second << "() const;" << std::endl;
+				ofs << "\t" << std::string(is_scalar(f.first) ? "aquarius::" : "") << f.first << "& " << f.second << "();" << std::endl;
 				ofs << std::endl;
 			}
 
@@ -249,7 +250,8 @@ namespace aquarius
 		{
 			for (auto& [type, name] : field_ptr->fields())
 			{
-				ofs << "\t" << type << " " << name << end << std::endl;
+				ofs << "\t" << std::string(is_scalar(type) ? "aquarius::" : "") << type << " " << name << end
+					<< std::endl;
 			}
 
 			return true;

@@ -74,7 +74,7 @@ namespace aquarius
 				header << "#include <aquarius/serialize/serialization.hpp>\n";
 				header << "#include <aquarius/virgo/"<<protocol_<<"_request.hpp>\n";
 				header << "#include <aquarius/virgo/"<<protocol_<<"_response.hpp>\n";
-				header << "using namespace aquarius;\n";
+				//header << "using namespace aquarius;\n";
 
 				source << "#include \"" << target_path.filename().string() << ".h\"\n";
 				source << "#include <aquarius/serialize/binary.hpp>\n";
