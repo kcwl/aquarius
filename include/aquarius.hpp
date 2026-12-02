@@ -6,6 +6,7 @@
 #include <aquarius/cmd_options.hpp>
 #include <aquarius/detail/asio.hpp>
 #include <aquarius/error_code.hpp>
+#include <aquarius/ini.hpp>
 #include <aquarius/io_service_pool.hpp>
 #include <aquarius/ip/handler.hpp>
 #include <aquarius/ip/handler_reg.hpp>

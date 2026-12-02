@@ -117,7 +117,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <AdditionalIncludeDirectories>../include;../src;E:\openssl-lib\include;D:\boost_1_91_0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../include;../src;E:\openssl-lib\include;E:\boost_1_91_0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
@@ -161,6 +161,7 @@
     <ClInclude Include="..\include\aquarius\detail\flex_buffer.hpp" />
     <ClInclude Include="..\include\aquarius\detail\member_pointer.hpp" />
     <ClInclude Include="..\include\aquarius\basic_protocol.hpp" />
+    <ClInclude Include="..\include\aquarius\ini.hpp" />
     <ClInclude Include="..\include\aquarius\ip\context_reg.hpp" />
     <ClInclude Include="..\include\aquarius\ip\context_traits.hpp" />
     <ClInclude Include="..\include\aquarius\ip\handler.hpp" />
