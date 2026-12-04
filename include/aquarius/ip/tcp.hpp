@@ -294,6 +294,16 @@ namespace aquarius
 			}
 		}
 
+		auto remote_address()
+		{
+			return session_ptr_->remote_address();
+		}
+
+		auto remote_address_u()
+		{
+			return session_ptr_->remote_address_u();
+		}
+
 	private:
 		auto recv(flex_buffer& buffer, uint32_t& src) -> asio::awaitable<error_code>
 		{

@@ -179,6 +179,16 @@ namespace aquarius
 			co_return !ec;
 		}
 
+		auto remote_address()
+		{
+			return proto_ptr_->remote_address();
+		}
+
+		auto remote_address_u()
+		{
+			return proto_ptr_->remote_address_u();
+		}
+
 	protected:
 		bool make_error(error_code& ec)
 		{
