@@ -282,6 +282,9 @@
     <ClInclude Include="..\include\aquarius\ip\handler_reg.hpp">
       <Filter>include\aquarius\ip</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\aquarius\ini.hpp">
+      <Filter>include\aquarius</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\test\CMakeLists.txt">
