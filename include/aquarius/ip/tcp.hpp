@@ -106,7 +106,7 @@ namespace aquarius
 
 				auto self = this->shared_from_this();
 
-				ec = co_await ptr->complete(this, buffer,
+				ec = co_await ptr->complete(this, buffer, session_ptr_->uuid(),
 												 [this, src](flex_buffer& buffer, const std::string& r) -> asio::awaitable<error_code>
 												 {
 													 raw_header header{};

@@ -37,6 +37,16 @@ namespace aquarius
 			cb_ = cb;
 		}
 
+		void attach_session_id(std::size_t id)
+		{
+			session_id_ = id;
+		}
+
+		std::size_t session_id() const
+		{
+			return session_id_;
+		}
+
 		session_callback session()
 		{
 			return cb_;
@@ -57,6 +67,8 @@ namespace aquarius
 		Response response_;
 
 		session_callback cb_;
+
+		std::size_t session_id_;
 	};
 
 	template <typename Request, typename Response>

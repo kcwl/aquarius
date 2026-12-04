@@ -151,7 +151,7 @@ namespace aquarius
 				auto self = this->shared_from_this();
 
 				ec = co_await ptr->complete(
-					this, buffer, [this, self](flex_buffer& buffer, error_code result) -> asio::awaitable<error_code>
+					this, buffer,session_ptr_->uuid(), [this, self](flex_buffer& buffer, error_code result) -> asio::awaitable<error_code>
 					{ co_return co_await this->make_response(result, buffer.data()); }, std::move(method));
 
 				if (ec.value() != static_cast<int>(http_status::ok))

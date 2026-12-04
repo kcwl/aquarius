@@ -29,10 +29,10 @@ namespace aquarius
 		virtual ~basic_protocol_context() = default;
 
 	public:
-		auto complete(Protocol* proto, flex_buffer& buffer, const session_callback& cb, Args&&... args)
+		auto complete(Protocol* proto, flex_buffer& buffer, std::size_t session_id, const session_callback& cb, Args&&... args)
 			-> asio::awaitable<error_code>
 		{
-			co_return co_await func_(this, proto, buffer, cb, std::forward<Args>(args)...);
+			co_return co_await func_(this, proto, buffer, session_id, cb, std::forward<Args>(args)...);
 		}
 
 		void attach_router(const std::string& router)
@@ -76,7 +76,7 @@ namespace aquarius
 		virtual ~basic_context() = default;
 
 	public:
-		static auto do_complete(base_type* base, Protocol* proto, flex_buffer& buffer, const session_callback& cb, Args&&... args)
+		static auto do_complete(base_type* base, Protocol* proto, flex_buffer& buffer, std::size_t session_id, const session_callback& cb, Args&&... args)
 			-> asio::awaitable<error_code>
 		{
 			auto ptr = static_cast<basic_context*>(base);
@@ -85,6 +85,8 @@ namespace aquarius
 			{
 				co_return handle_error::not_exist;
 			}
+
+			ptr->handler_ptr_->attach_session_id(session_id);
 
 			ptr->handler_ptr_->visit(buffer);
 
