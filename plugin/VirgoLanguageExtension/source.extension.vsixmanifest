@@ -1,42 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  扩展清单：告诉 Visual Studio 这个扩展叫什么、装到哪些版本、包含哪些组件。
+  最关键的一行是最后的 <Asset Type="Microsoft.VisualStudio.MefComponent" .../>，
+  VS 就是靠它把 VirgoLanguageExtension.dll 里的 MEF 导出（内容类型、高亮、补全）加载起来。
+  如果缺了这个 Asset，扩展能装上但不会高亮、不会补全。
+-->
 <PackageManifest Version="2.0.0"
-    xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"
-    xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+                 xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"
+                 xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
 
   <Metadata>
-    <!-- Identity 的 Id 全局唯一即可；改成你自己的 Guid 也可以 -->
-    <Identity Id="VirgoLanguageExtension.7c4d9b2a-6f1e-4a83-9d57-2b8e5c0a4f31"
-              Version="1.0.0" Language="zh-CN" Publisher="Virgo" />
+    <Identity Id="VirgoLanguageExtension.a1b2c3d4" Version="1.0.0" Language="zh-CN" Publisher="VirgoDev" />
     <DisplayName>Virgo 语言支持</DisplayName>
-    <Description xml:space="preserve">为 .virgo 脚本文件提供关键字（message / request / response / enum / struct）语法高亮与自动补全。</Description>
-    <Tags>virgo, syntax, highlighting, completion</Tags>
+    <Description xml:space="preserve">为 .virgo 脚本文件提供语法高亮与智能补全：识别 message、request、response、enum、struct 五个关键字，输入时自动弹出补全列表。</Description>
   </Metadata>
 
+  <!-- 安装目标：17.0 及以上（VS2022 与 VS2026 都能装） -->
   <Installation>
-    <!-- [17.0,) 表示 VS2022 17.0 及以上，含 VS2026 全部版本 -->
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,)">
-      <ProductArchitecture>amd64</ProductArchitecture>
-    </InstallationTarget>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,)">
-      <ProductArchitecture>arm64</ProductArchitecture>
-    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,)" />
   </Installation>
 
   <Dependencies>
-    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework"
-                d:Source="Manual" Version="[4.8,)" />
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.7.2,)" />
   </Dependencies>
 
-  <Prerequisites>
-    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)"
-                  DisplayName="Visual Studio 核心编辑器" />
-  </Prerequisites>
-
   <Assets>
-    <!-- 把本项目生成的主程序集作为 MEF 组件装入扩展包 -->
-    <Asset Type="Microsoft.VisualStudio.MefComponent"
-           d:Source="Project" d:ProjectName="%CurrentProject%"
-           Path="|%CurrentProject%|" />
+    <!-- 高亮、补全、内容类型全都在这一个 DLL 里，通过 MEF 导出 -->
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="VirgoLanguageExtension.dll" />
   </Assets>
 
 </PackageManifest>

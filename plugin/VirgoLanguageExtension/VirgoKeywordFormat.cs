@@ -1,30 +1,28 @@
-using System.ComponentModel.Composition;
-using System.Windows.Media;
+﻿using System.ComponentModel.Composition;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Utilities;
 
 namespace VirgoLanguageExtension
 {
     /// <summary>
-    /// 【文件用途】给 VirgoKeyword 分类指定外观（前景色）。
+    /// 【文件用途】给 VirgoKeyword 分类注册一个编辑器格式，让它出现在
+    /// 「工具 → 选项 → 环境 → 字体和颜色」列表中，可以被用户自行改色。
     ///
-    /// 颜色是 RGB(86,156,214)，即 VS 深色主题下 C# 关键字的经典蓝色。
-    /// [UserVisible(true)] 表示它会出现在“工具 - 选项 - 字体和颜色”列表里，
-    /// 名称显示为“Virgo 关键字”，用户可自行改色。
-    ///
-    /// 若漏掉本文件，分类器照样产出标记，但没有颜色可套 —— 现象就是“装了却不高亮”。
+    /// 这里刻意不写死 ForegroundColor：分类定义里已经 BaseDefinition("keyword")，
+    /// 会直接继承 VS 的 keyword 颜色（即 C# 关键字的蓝色）。这样主题切换、
+    /// 用户改配色时都自动跟随，不会出现"看起来没高亮"的情况。
     /// </summary>
     [Export(typeof(EditorFormatDefinition))]
-    [ClassificationType(ClassificationTypeNames = "VirgoKeyword")]
-    [Name("VirgoKeyword")]
+    [ClassificationType(ClassificationTypeNames = VirgoClassificationTypeDefinition.KeywordClassificationName)]
+    [Name(VirgoClassificationTypeDefinition.KeywordClassificationName)]
     [UserVisible(true)]
-    [Order(After = Priority.High)]
+    [Order(After = Priority.Default)]
     internal sealed class VirgoKeywordFormat : ClassificationFormatDefinition
     {
         public VirgoKeywordFormat()
         {
             DisplayName = "Virgo 关键字";
-            ForegroundColor = Color.FromRgb(86, 156, 214);
+            IsBold = false;
         }
     }
 }

@@ -1,22 +1,26 @@
-using System.ComponentModel.Composition;
+﻿using System.ComponentModel.Composition;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Utilities;
 
 namespace VirgoLanguageExtension
 {
     /// <summary>
-    /// 【文件用途】定义一个新的分类（分类名：VirgoKeyword）。
+    /// 【文件用途】声明一种"着色分类"，名字叫 VirgoKeyword。
     ///
-    /// VS 的着色模型是“两段式”：
-    ///   1) 本文件负责“声明存在 VirgoKeyword 这个分类”；
-    ///   2) VirgoKeywordFormat.cs 负责“这个分类显示成什么颜色”；
-    ///   3) VirgoClassifier.cs 负责“哪些文字属于这个分类”。
-    /// 三者缺一，关键字都不会变色。
+    /// 高亮分三步：先声明分类（本文件）→ 给分类指定颜色（VirgoKeywordFormat.cs）
+    /// → 把关键字标成这个分类（VirgoClassifier.cs）。
+    ///
+    /// BaseDefinition("keyword") 让本分类继承 VS 内置 keyword 的配色，
+    /// 因此浅色/深色主题下颜色都自动适配，不需要我们把颜色写死。
     /// </summary>
     internal static class VirgoClassificationTypeDefinition
     {
+        /// <summary>放在这里，供格式定义与分类器共用，避免字符串写错。</summary>
+        internal const string KeywordClassificationName = "VirgoKeyword";
+
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name("VirgoKeyword")]
-        internal static ClassificationTypeDefinition VirgoKeyword = null;
+        [Name(KeywordClassificationName)]
+        [BaseDefinition("keyword")]
+        internal static ClassificationTypeDefinition VirgoKeywordType = null;
     }
 }

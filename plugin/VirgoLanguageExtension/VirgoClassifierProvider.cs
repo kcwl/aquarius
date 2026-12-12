@@ -1,5 +1,4 @@
-using System;
-using System.ComponentModel.Composition;
+﻿using System.ComponentModel.Composition;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Text.Tagging;
@@ -8,26 +7,33 @@ using Microsoft.VisualStudio.Utilities;
 namespace VirgoLanguageExtension
 {
     /// <summary>
-    /// 【文件用途】告诉 VS：“凡是 virgo 内容的文件，都请用 VirgoClassifier 来做着色”。
+    /// 【文件用途】把着色器（VirgoClassifier）挂到 "virgo" 内容类型上。
     ///
-    /// [ContentType("virgo")] 是唯一把本功能挂到 .virgo 文件上的开关，
-    /// 写错内容类型名（例如写成 "Virgo" 大小写不一致）会导致静默失效、不报错。
-    /// [TagType(typeof(ClassificationTag))] 表示本提供器产出的是“分类标记”。
+    /// 两个 Attribute 决定它生在什么文件里：
+    ///   [ContentType("virgo")] —— 只对 .virgo 文件生效；
+    ///   [TagType(typeof(ClassificationTag))] —— 声明产出的是"着色标签"。
+    ///
+    /// 注意 CreateTagger 的签名必须是 CreateTagger&lt;T&gt;(ITextBuffer) where T : ITag，
+    /// 这是 ITaggerProvider 接口的定义；写成非泛型的 CreateTagger 会报 CS0535。
     /// </summary>
     [Export(typeof(ITaggerProvider))]
     [ContentType("virgo")]
     [TagType(typeof(ClassificationTag))]
     internal sealed class VirgoClassifierProvider : ITaggerProvider
     {
+        /// <summary>由 MEF 注入，用来按名字取到上面声明的着色分类。</summary>
         [Import]
-        internal IClassificationTypeRegistryService ClassificationRegistry { get; set; }
+        internal IClassificationTypeRegistryService ClassificationRegistry = null;
 
         public ITagger<T> CreateTagger<T>(ITextBuffer buffer) where T : ITag
         {
-            if (buffer == null) throw new ArgumentNullException(nameof(buffer));
-
-            var keywordType = ClassificationRegistry.GetClassificationType("VirgoKeyword");
-            return new VirgoClassifier(buffer, keywordType) as ITagger<T>;
+            // 每个缓冲区只创建一次着色器，重复调用返回同一个实例。
+            return buffer.Properties.GetOrCreateSingletonProperty(
+                () => new VirgoClassifier(
+                    buffer,
+                    ClassificationRegistry.GetClassificationType(
+                        VirgoClassificationTypeDefinition.KeywordClassificationName)))
+                as ITagger<T>;
         }
     }
 }

@@ -1,22 +1,54 @@
-// 这是一个 .virgo 示例脚本，用来看高亮与补全效果
-// 下面这些词应当显示为蓝色（VirgoKeyword）
+// ============================================================
+// Virgo 脚本示例文件
+// 用途：把本文件用 VS 打开，用来验证插件是否生效。
+//   1) 下面 5 个关键字应显示为关键字颜色：
+//      message / request / response / enum / struct
+//   2) 在任意位置输入 me、re、st、en 等字母，应自动弹出补全列表
+//   3) Ctrl+J 或 Ctrl+空格 也可手动唤出补全列表
+// ============================================================
 
-message UserLogin
-{
-    request  LoginRequest
-    response LoginResponse
-    enum     LoginResult
-    struct   LoginToken
+message LoginRequest {
+
+    enum Gender {
+        Unknown
+        Male
+        Female
+    }
+
+    struct UserInfo {
+        Gender gender
+        string nickName
+    }
+
+    request Send {
+        UserInfo user
+        string token
+        int32  timeout
+    }
+
+    response Result {
+        int32  code
+        string detail
+    }
 }
 
-message OrderCreate
-{
-    request  OrderRequest
-    response OrderResponse
-    struct   OrderItem
-}
+message QueryOrder {
 
-// 下面这几个是「非关键字」，应当保持普通颜色，用来验证不会误染色
-messageId      // 不是关键字（整词判定）
-MyMessage      // 不是关键字（大小写敏感）
-_request_data  // 不是关键字
+    struct OrderKey {
+        string orderId
+    }
+
+    request Send {
+        OrderKey key
+    }
+
+    response Result {
+        enum Status {
+            Created
+            Paid
+            Closed
+        }
+        Status status
+        double amount
+    }
+}
