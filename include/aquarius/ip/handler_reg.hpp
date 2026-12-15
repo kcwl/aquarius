@@ -28,9 +28,9 @@ namespace aquarius
 		__handler()                                                                                                    \
 			: base_type(AQUARIUS_GLOBAL_STR_ID(__handler_##__handler))                                                 \
 		{}                                                                                                             \
-		virtual auto handle() -> aquarius::asio::awaitable<aquarius::error_code> override;                             \
+		virtual auto handle() -> aquarius::asio::awaitable<int32_t> override;                             \
 	};                                                                                                                 \
-	inline auto __handler::handle() -> aquarius::asio::awaitable<aquarius::error_code>
+	inline auto __handler::handle() -> aquarius::asio::awaitable<int32_t>
 
 #define __AQUARIUS_BASIC_HANDLER_IMPL(__handler, __response)                                                           \
 	class __handler final : public aquarius::basic_handler<__response>                                                 \
@@ -42,9 +42,9 @@ namespace aquarius
 		__handler()                                                                                                    \
 			: base_type(AQUARIUS_GLOBAL_STR_ID(__handler_##__handler))                                                 \
 		{}                                                                                                             \
-		virtual auto handle() -> aquarius::asio::awaitable<aquarius::error_code> override;                             \
+		virtual auto handle() -> aquarius::asio::awaitable<int32_t> override;                             \
 	};                                                                                                                 \
-	inline auto __handler::handle() -> aquarius::asio::awaitable<aquarius::error_code>
+	inline auto __handler::handle() -> aquarius::asio::awaitable<int32_t>
 
 #define AQUARIUS_HANDLER(__request, __response, __handler)                                                             \
 	class __handler;                                                                                                   \

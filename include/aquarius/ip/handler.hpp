@@ -59,7 +59,7 @@ namespace aquarius
 			member_types = response_.get_member_types();
 		}
 
-		virtual auto handle() -> asio::awaitable<error_code> = 0;
+		virtual auto handle() -> asio::awaitable<int32_t> = 0;
 
 	private:
 		std::string name_;

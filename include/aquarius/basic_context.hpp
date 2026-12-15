@@ -19,7 +19,7 @@ namespace aquarius
 		using session_callback = typename Protocol::session_callback;
 
 		using function_type = std::function<asio::awaitable<error_code>(
-			basic_protocol_context*, Protocol*, flex_buffer&, const session_callback&, Args...)>;
+			basic_protocol_context*, Protocol*, flex_buffer&, std::size_t, const session_callback&, Args...)>;
 
 	public:
 		basic_protocol_context(function_type func)

@@ -180,7 +180,7 @@ namespace aquarius
 
 					auto self = this->shared_from_this();
 
-					co_await ptr->complete(this,buffer, {});
+					co_await ptr->complete(this,buffer, 0, {});
 				}
 			}
 
@@ -270,7 +270,7 @@ namespace aquarius
 
 			auto ec = co_await handler_ptr->handle();
 
-			handler_ptr->response().result(ec.value());
+			handler_ptr->response().result(ec);
 
 			flex_buffer resp_buffer{};
 
