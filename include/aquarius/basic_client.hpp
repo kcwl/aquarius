@@ -46,18 +46,18 @@ namespace aquarius
 		}
 		auto async_connect(const std::string& host, uint16_t port) -> asio::awaitable<error_code>
 		{
+			host_ = host;
+			port_ = port;
+
+			auto self = this->shared_from_this();
+
 			proto_ptr_ = std::make_shared<protocol_type>(std::move(socket(this->get_executor())), this->get_timeout());
 
 			auto ec = co_await proto_ptr_->async_connect(host, std::to_string(port));
 
 			if (!make_error(ec))
 			{
-				host_ = host;
-				port_ = port;
-
 				accept_invoke();
-
-				auto self = this->shared_from_this();
 
 				asio::co_spawn(
 					get_executor(),
