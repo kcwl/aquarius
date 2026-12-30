@@ -47,14 +47,21 @@ namespace aquarius
 			asio::co_spawn(acceptor_.get_executor(), start_accept(), asio::detached);
 
 			auto& io = io_service_pool_.get_io_service();
-			asio::co_spawn(
-				io,
-				[&]() -> asio::awaitable<void>
+
+			static std::once_flag once_;
+			std::call_once(
+				once_,
+				[&]
 				{
-					XLOG_INFO() << "server module router start";
-					co_await module_router::get_mutable_instance().run(io_service_pool_);
-				},
-				asio::detached);
+					asio::co_spawn(
+						io,
+						[&]() -> asio::awaitable<void>
+						{
+							XLOG_INFO() << "server module router start";
+							co_await module_router::get_mutable_instance().run(io_service_pool_);
+						},
+						asio::detached);
+				});
 
 			asio::co_spawn(
 				io,
