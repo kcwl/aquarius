@@ -8,12 +8,14 @@
 #include <aquarius/error_code.hpp>
 #include <aquarius/ini.hpp>
 #include <aquarius/io_service_pool.hpp>
+#include <aquarius/ip/convert.hpp>
 #include <aquarius/ip/handler.hpp>
 #include <aquarius/ip/handler_reg.hpp>
 #include <aquarius/ip/http.hpp>
 #include <aquarius/ip/tcp.hpp>
 #include <aquarius/ip/udp.hpp>
 #include <aquarius/logger.hpp>
+#include <aquarius/manager.hpp>
 #include <aquarius/module/module_register.hpp>
 #include <aquarius/module/module_router.hpp>
 #include <aquarius/module/schedule.hpp>

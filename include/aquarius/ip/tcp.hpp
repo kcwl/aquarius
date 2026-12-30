@@ -7,6 +7,7 @@
 #include <aquarius/serialize/binary.hpp>
 #include <expected>
 #include <type_traits>
+#include <aquarius/detail/manager.hpp>
 
 namespace aquarius
 {
@@ -57,7 +58,9 @@ namespace aquarius
 		tcp(socket socket, duration timeout)
 			: session_ptr_(std::make_shared<session_type>(std::move(socket), timeout))
 			, buffer_channel_(socket.get_executor())
-		{}
+		{
+			detail::manager<session_type>::get_mutable_instance().push(session_ptr_);
+		}
 
 	public:
 		auto uuid() const
@@ -204,6 +207,8 @@ namespace aquarius
 
 		bool shutdown()
 		{
+			detail::manager<session_type>::get_mutable_instance().erase(session_ptr_->uuid());
+
 			return session_ptr_->shutdown();
 		}
 
