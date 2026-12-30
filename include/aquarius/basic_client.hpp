@@ -87,7 +87,7 @@ namespace aquarius
 		void close()
 		{
 			proto_ptr_->shutdown();
-			proto_ptr_.reset();
+			//proto_ptr_.reset();
 		}
 
 		std::chrono::milliseconds get_timeout() const

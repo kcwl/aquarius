@@ -120,6 +120,8 @@ namespace aquarius
 		{
 			error_code ec;
 
+			socket_.cancel(ec);
+
 			socket_.shutdown(asio::socket_base::shutdown_both, ec);
 
 			if (ec)
