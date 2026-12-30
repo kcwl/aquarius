@@ -18,6 +18,8 @@ namespace aquarius
 
 		using duration = std::chrono::system_clock::duration;
 
+		using protocol = Protocol;
+
 	public:
 		explicit basic_session(socket_type _socket, duration timeout)
 			: socket_(std::move(_socket))
