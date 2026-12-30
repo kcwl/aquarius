@@ -192,6 +192,9 @@ namespace aquarius
 
 			ofs << std::endl;
 
+			ofs << "\t" << field_ptr->name() << "(const " << field_ptr->name() << "&) = default;" << std::endl;
+			ofs << "\t" << field_ptr->name() << "& operator=(const " << field_ptr->name() << "&) = default;" << std::endl;
+
 			ofs << "\t" << field_ptr->name() << "(" << field_ptr->name() << "&&) = default;" << std::endl;
 			ofs << "\t" << field_ptr->name() << "& operator=(" << field_ptr->name() << "&&) = default;" << std::endl;
 
