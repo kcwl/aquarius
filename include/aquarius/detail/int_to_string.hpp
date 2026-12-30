@@ -29,5 +29,21 @@ namespace aquarius
 				return int_to_string<N / 10, N % 10 + '0', args...>();
 			}
 		}
+
+
+
+		template<const std::string_view& Value>
+		constexpr std::size_t string_to_int()
+		{
+			std::size_t result = 0;
+			auto f = [&]<std::size_t... I>(std::index_sequence<I...>)
+			{
+				((result += (Value[I] - '0') * std::pow(10, Value.size() - I - 1)), ...);
+			};
+
+			f(std::make_index_sequence<Value.size()>());
+
+			return result;
+		}
 	} // namespace detail
 } // namespace aquarius

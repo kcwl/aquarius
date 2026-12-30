@@ -2,6 +2,7 @@
 #include <aquarius/basic_protocol.hpp>
 #include <aquarius/serialize/serialization.hpp>
 #include <aquarius/virgo/error.hpp>
+#include <aquarius/detail/int_to_string.hpp>
 
 namespace aquarius
 {
@@ -18,6 +19,11 @@ namespace aquarius
 		constexpr static auto has_request = Request;
 
 		constexpr static auto this_router = detail::bind_param<Router>::value;
+
+		constexpr static std::size_t routers()
+		{
+			return detail::string_to_int<this_router>();
+		}
 
 	public:
 		basic_tcp_protocol() = default;
@@ -125,6 +131,11 @@ namespace aquarius
 		constexpr static auto has_request = false;
 
 		constexpr static auto this_router = detail::bind_param<Router>::value;
+
+		constexpr static std::size_t routers()
+		{
+			return detail::string_to_int<this_router>();
+		}
 
 	public:
 		basic_tcp_protocol()
