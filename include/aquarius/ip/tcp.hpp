@@ -274,7 +274,10 @@ namespace aquarius
 
 			flex_buffer resp_buffer{};
 
-			handler_ptr->response().header().way(handler_ptr->request()->header().way());
+			if constexpr (has_request_method<Handler>)
+			{
+				handler_ptr->response().header().way(handler_ptr->request()->header().way());
+			}
 
 			handler_ptr->response().commit(resp_buffer);
 

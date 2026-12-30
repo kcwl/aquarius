@@ -107,4 +107,10 @@ namespace aquarius
 	concept has_set_method = requires{
 		std::declval<T>().set_method(std::declval<int>());
 	};
+
+	template<typename T>
+	concept has_request_method = requires{
+		std::declval<T>().request();
+	};
+	
 } // namespace aquarius
