@@ -135,11 +135,31 @@ namespace aquarius
 
 		virtual ~basic_tcp_protocol() = default;
 
+		basic_tcp_protocol(const basic_tcp_protocol& other)
+			: base_type(other)
+			, result_(other.result_)
+			, parse_(other.parse_)
+		{
+
+		}
+
 		basic_tcp_protocol(basic_tcp_protocol&& other) noexcept
 			: base_type(std::move(other))
 			, result_(std::exchange(other.result_, 0))
 			, parse_(std::exchange(other.parse_, {}))
 		{}
+
+		basic_tcp_protocol& operator=(const basic_tcp_protocol& other)
+		{
+			if (*this != other)
+			{
+				base_type::operator=(other);
+				result_ = other.result_;
+				parse_ = other.parse_;
+			}
+
+			return *this;
+		}
 
 		basic_tcp_protocol& operator=(basic_tcp_protocol&& other) noexcept
 		{
