@@ -22,8 +22,10 @@ namespace aquarius
 			return true;
 		}
 
-		virtual void stop()
-		{}
+		virtual auto stop() -> asio::awaitable<void>
+		{
+			co_return;
+		}
 
 		virtual bool enable()
 		{
