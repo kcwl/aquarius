@@ -11,6 +11,7 @@
 #include <boost/log/utility/manipulators/add_value.hpp>
 #include <boost/log/utility/record_ordering.hpp>
 #include <boost/log/utility/setup/console.hpp>
+#include <filesystem>
 
 #ifdef _DEBUG
 #define LOGGER_LEVEL trivial::debug
@@ -28,8 +29,8 @@ namespace aquarius
 	namespace keywords = boost::log::keywords;
 	namespace trivial = boost::log::trivial;
 
-	BOOST_LOG_ATTRIBUTE_KEYWORD(line_id, "Line", uint32_t)
-	BOOST_LOG_ATTRIBUTE_KEYWORD(file_name, "File", attrs::mutable_constant<std::string>)
+	//BOOST_LOG_ATTRIBUTE_KEYWORD(line_id, "Line", uint32_t)
+	//BOOST_LOG_ATTRIBUTE_KEYWORD(file_name, "File", attrs::mutable_constant<std::string>)
 
 	struct logger
 	{
@@ -43,6 +44,8 @@ namespace aquarius
 
 		void init_logger()
 		{
+			logging::core::get()->remove_all_sinks();
+
 			auto file_sink_ptr = boost::make_shared<file_sink>(
 				keywords::file_name = "file.log", keywords::target_file_name = "%Y%m%d_%H%M%S.%5N.log",
 				keywords::registration = 16384,
@@ -66,14 +69,14 @@ namespace aquarius
 
 			logging::core::get()->add_global_attribute("TimeStamp", attrs::local_clock());
 			logging::core::get()->add_global_attribute("RecordID", attrs::counter<uint32_t>());
-			logging::core::get()->add_global_attribute("File", attrs::mutable_constant<std::string>(""));
-			logging::core::get()->add_global_attribute("Line", attrs::mutable_constant<uint32_t>(0));
+			//logging::core::get()->add_global_attribute("File", attrs::mutable_constant<std::string>(""));
+			//logging::core::get()->add_global_attribute("Line", attrs::mutable_constant<uint32_t>(0));
 		}
 	};
 } // namespace aquarius
 
 #define AQUARIUS_LOG_LGP(lvl)                                                                                          \
-	BOOST_LOG_TRIVIAL(lvl) << boost::log::add_value("File", __FILE__) << boost::log::add_value("Line", __LINE__)
+	BOOST_LOG_TRIVIAL(lvl) << boost::log::add_value("File", std::filesystem::path(std::source_location::current().file_name()).filename().string()) << boost::log::add_value("Line", __LINE__)
 
 #define XLOG_TRACE() AQUARIUS_LOG_LGP(trace)
 #define XLOG_DEBUG() AQUARIUS_LOG_LGP(debug)
